@@ -12,6 +12,9 @@ app.use(express.json());
 app.use(cookieParser());
 databaseConnect();
 
+app.get('/', (req, res) => {
+  res.send('helloworld')
+});
 
 // get all product searrch limit and skip 
 app.get("/product", async (req, res) => {
@@ -20,6 +23,7 @@ app.get("/product", async (req, res) => {
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 3;
     const skip = (page - 1) * limit;
+
     const filter = q ? { name: { $regex: q, $options: "i" } } : {};
     const product = await Product.find(filter).skip(skip).limit(limit);
     res.status(200).json({
@@ -34,9 +38,6 @@ app.get("/product", async (req, res) => {
   }
 });
 
-app.get('/', (req, res) => {
-  res.send('helloword')
-});
 
 // add product
 app.post("/product", verifyLoginToken, async (req, res) => {
